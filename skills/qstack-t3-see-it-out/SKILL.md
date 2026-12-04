@@ -5,7 +5,7 @@ description: >
   it, open its pull requests, have another model review each one under the
   /qstack-review contract round after round while this thread fixes what it
   confirms, and merge each pull request once a round scores 5/5 at its
-  current head. Defaults to gpt-6.1-sol as the reviewer, merges unless told
+  current head. Defaults to gpt-6.2-astra as the reviewer, merges unless told
   not to, and stops to ask after five rounds. Use as /qstack-t3-see-it-out
   [PR...] inside a T3 Code thread.
 disable-model-invocation: true
@@ -22,20 +22,20 @@ away. Here the work is written and the job is to finish it, with no shortcut
 past the review.
 
 This is the run the user otherwise types as four prompts: `/simplify`, "open
-PRs", `/qstack-review using gpt-6.1-sol and make it 5/5`, "and merge". This
+PRs", `/qstack-review using gpt-6.2-astra and make it 5/5`, "and merge". This
 thread writes every fix. The reviewer is a `delegate_task` child that reads
 and reports, and nothing else.
 
 ## Invocation
 
 ```
-/qstack-t3-see-it-out [PR...] [--reviewer sol|astra|both|<model-id>] [--no-merge] [--skip-simplify]
+/qstack-t3-see-it-out [PR...] [--reviewer astra|sol|both|<model-id>] [--no-merge] [--skip-simplify]
 ```
 
 - `PR...`: pull request numbers or URLs. When absent, the scope is resolved
   below.
-- `--reviewer`: `sol` is `gpt-6.1-sol` and is the default. `astra` is
-  `gpt-6-astra`. `both` runs one of each per round, and a round passes only
+- `--reviewer`: `astra` is `gpt-6.2-astra` and is the default. `sol` is
+  `gpt-6.1-sol`. `both` runs one of each per round, and a round passes only
   when both score 5/5. Any other value is a model id from the catalogue.
 - `--no-merge`: stop each pull request at 5/5 and leave the merge to the
   user.

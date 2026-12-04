@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.17.2.0] - 2026-12-04
+
+### Changed
+
+* `/qstack-t3-see-it-out` now uses `gpt-6.2-astra` as its default reviewer.
+  `--reviewer astra` means `gpt-6.2-astra`, and `--reviewer sol` still selects
+  `gpt-6.1-sol`.
+
 ## [2.17.1.0] - 2026-11-22
 
 ### Added
