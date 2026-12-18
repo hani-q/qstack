@@ -17,12 +17,6 @@
   well-maintained libraries when they reduce total complexity or improve
   reliability.
 
-- `skills/qstack-plan-to-html/template/v1/` and
-  `qstack/compound_engineering/plans/.template/v1/` are byte-identical by
-  contract, apart from the `fonts/OFL-*.txt` licences. Changes to either
-  directory mean the same change to both. `scripts/validate-template-sync`
-  checks this in CI.
-
 - Every branch that lands on `main` owns one version claim and one topmost
   `CHANGELOG.md` entry. Run `scripts/qstack-version prepare --bump <level>`
   before shipping, where `<level>` is `major`, `minor`, `patch`, or `micro`.

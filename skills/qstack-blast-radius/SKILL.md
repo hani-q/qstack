@@ -54,8 +54,6 @@ to reach a higher proof level.
 - Cleared risks and the evidence that cleared them.
 - The cheapest pre-merge check that catches the meaningful failure.
 
-When an approved QStack execution loop is already active, put durable evidence
-in its existing `execution.md` as that loop permits. Create no competing record.
 Remove private data before sharing any evidence outside its authorized scope.
 
 Adapted from Lauren Tan's PStack

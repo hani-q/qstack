@@ -32,8 +32,7 @@ messages, unsafe live mutations, commits, pushes, or publishing.
 
 Report each claim, check, observed evidence, and result. Mark any segment that
 requires unavailable infrastructure or additional authority as **UNPROVEN**;
-do not substitute a proxy. During approved planned work, record durable evidence
-in the existing QStack `execution.md` and create no second audit format.
+do not substitute a proxy.
 
 Adapted from Lauren Tan's PStack
 [`principle-prove-it-works`](https://github.com/cursor/plugins/blob/60c641e4fad674784b30abcf9f8915dea39df38d/pstack/skills/principle-prove-it-works/SKILL.md)

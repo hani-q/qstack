@@ -1,6 +1,6 @@
 ---
 name: qstack-ask-as-questions
-description: Take every open question the previous assistant answer left for the user and ask each one through the host's structured question tool, rephrased for a named reader (product manager by default), with an ELI10 version, lettered options, and one recommendation. Use when invoked as `/qstack-ask-as-questions [role]`, when the previous answer ends with decisions the user must make, or when the user says they do not understand what is being asked of them. Not for a plan's open-questions section, which `/qstack-ask-plan-open-questions` owns.
+description: Take every open question the previous assistant answer left for the user and ask each one through the host's structured question tool, rephrased for a named reader (product manager by default), with an ELI10 version, lettered options, and one recommendation. Use when invoked as `/qstack-ask-as-questions [role]`, when the previous answer ends with decisions the user must make, or when the user says they do not understand what is being asked of them.
 disable-model-invocation: true
 ---
 
@@ -10,9 +10,7 @@ Turn the open questions in the immediately previous assistant answer into
 questions a reader outside the work can answer. Ask them one round at a time
 with the host's structured question tool, and report the answers.
 
-This skill reads the conversation, not the plan. A plan's open-questions
-section belongs to `/qstack-ask-plan-open-questions`, which also writes the
-answers back into the plan. This skill writes nothing.
+This skill reads the conversation and writes nothing.
 
 ## Read the invocation
 

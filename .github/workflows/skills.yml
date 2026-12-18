@@ -24,28 +24,8 @@ jobs:
         with:
           node-version: 22.20.0
 
-      - name: Validate plan template sync
-        run: scripts/validate-template-sync
-
-      - name: Verify shared plan asset updates
-        run: scripts/test-plan-asset-update
-
-      - name: Verify the card-ref helper
-        run: scripts/test-card-ref
-
-      - name: Verify board card deep links
-        run: scripts/test-board-deeplink
-
-      - name: Validate the board fold against its fixture
-        run: scripts/validate-board-fold
-
       - name: Validate branch-scoped versioning
         run: scripts/test-versioning
-      - name: Test the model catalogue script
-        run: scripts/test-choose-model
-
-      - name: Test the comment token checker
-        run: scripts/test-delete-comment
 
       - name: Verify instruction files survive reinstallation
         run: scripts/test-install-instructions

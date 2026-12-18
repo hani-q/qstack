@@ -1,5 +1,55 @@
 # Changelog
 
+## [3.0.0.0] - 2026-12-18
+
+QStack drops from 39 skills to 10. An audit against current frontier models,
+checked by three reviewers from different model families and against
+Anthropic's published guidance on trimming instructions for Claude 5 models,
+found that part of the catalogue restated what those models already do. The
+maintainer then chose to retire the planning, orchestration, and review
+skills as well. What remains is verification, diagnosis, and rewriting
+answers.
+
+### Removed
+
+* The plan lifecycle: `/qstack-plan-prior-art`, `/qstack-plan-to-html`,
+  `/qstack-update-plan-assets`, `/qstack-ask-plan-open-questions`,
+  `/qstack-ui-prototype`, `/qstack-loop-no-nonsense`,
+  `/qstack-loop-trequartista`, `/qstack-plan-adherence-review`,
+  `/qstack-plan-close`, and `/qstack-serve-plans`, with the plan template and
+  its updater. Plan folders already in a repository are not touched: a
+  rendered `plan.html` and its board still open from disk, but nothing in
+  QStack reads, updates, or serves them any more.
+* Review and shipping: `/qstack-review`, `/qstack-security-review`,
+  `/qstack-pr`, `/qstack-babysit-pr`, and `/qstack-t3-see-it-out`. The
+  optional tstack collection covers filing and babysitting pull requests.
+* Orchestration: `/qstack-slalom`, `/qstack-t3-gegenpress`, and
+  `/qstack-choose-model`.
+* Engineering practice: `/qstack-how`, `/qstack-model-the-domain`,
+  `/qstack-separate-before-serializing-shared-state`,
+  `/qstack-make-operations-idempotent`, `/qstack-encode-lessons-in-structure`,
+  `/qstack-foundational-thinking`, `/qstack-build-the-lever`, and
+  `/qstack-libero`.
+* `/qstack-delete-comment`, `/qstack-reflect`, and `/qstack-next`.
+* This repository's own `qstack/` folder: two historical plan records, their
+  template copy, and the plan helper scripts.
+* The CI checks that covered only those skills: template sync, plan asset
+  update, card references, board deep links, board fold, the model catalogue
+  script, and the comment token checker.
+
+### Changed
+
+* Re-running `./install` removes its own copies and links of the 29 retired
+  skills and rewrites the `## qstack` routing block to the 10 that remain. A
+  directory with a retired name that the installer did not create is left
+  alone.
+* `/qstack` lists what is installed and no longer recommends a next skill.
+* `/qstack-fix-root-causes` states its generic debugging steps in one
+  paragraph and keeps the rules that go beyond default behaviour, along with
+  the constraint-tracing method.
+* `/qstack-prove-it-works` and `/qstack-blast-radius` no longer mention an
+  execution record.
+
 ## [2.17.3.0] - 2026-12-18
 
 ### Added

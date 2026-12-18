@@ -18,20 +18,19 @@ publishing, deployment, or external messages.
 
 ## Diagnose a failure
 
-1. Reproduce the symptom with the smallest faithful path. If it cannot be
-   reproduced, state that limitation and keep the eventual fix unverified.
-2. Gather the actual error, state, inputs, and timing. Use existing logs and
-   observability first; instrument only when the request authorizes that edit.
-3. Follow the causal chain by repeatedly asking why each observed condition
-   exists. Stop at the layer whose behavior explains the full reproduction.
-4. Reject symptom patches such as a nil guard that merely silences a crash or a
-   long comment defending a workaround.
-5. Search for the same causal pattern across the relevant codebase. Report
-   out-of-scope instances, but modify only the authorized scope.
-6. For failures that appear only after restart, inspect changing persistent
-   state before unchanged code: configuration, caches, lockfiles, serialized
-   state, and abandoned temporary artifacts. Clearing state can support a
-   diagnosis; it is not itself a durable fix.
+Reproduce the symptom, or say that it cannot be reproduced and keep the
+eventual fix unverified. Follow the causal chain to the layer that explains
+the whole reproduction, using existing logs before any instrumentation the
+request did not authorize.
+
+- Reject symptom patches, such as a nil guard that only silences a crash or a
+  long comment defending a workaround.
+- Search for the same causal pattern across the relevant codebase. Report
+  out-of-scope instances, but modify only the authorized scope.
+- For a failure that appears only after restart, inspect changing persistent
+  state before unchanged code: configuration, caches, lockfiles, serialized
+  state, and abandoned temporary artifacts. Clearing state can support a
+  diagnosis; it is not a durable fix.
 
 Report the reproduction, evidence, causal chain, root cause, pattern scan,
 proposed repair, and verification path. Implement only when the user's request
