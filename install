@@ -71,27 +71,7 @@ INSTRUCTIONS_BLOCK='<!-- qstack:instructions:start -->
 
 ## qstack
 
-- Use `/qstack` to list every installed QStack skill and optional collection, then get the next skill to run.
-- Use `/qstack-next` to recommend which installed skill to run next.
-- Use `/qstack-plan-prior-art` to read the existing plans before drafting a new one.
-- Use `/qstack-plan-to-html` to turn a plan into reviewable HTML and its execution board.
-- Use `/qstack-update-plan-assets` to refresh a stale shared plan template without changing plan content or events.
-- Use `/qstack-ask-plan-open-questions [plan-path]` to resolve open decisions in a Markdown draft or authoritative HTML plan.
-- Use `/qstack-ui-prototype [plan-path]` to build a clickable static mock of the screens under discussion, standalone or embedded in a plan.
-- Use `/qstack-loop-no-nonsense [plan-path]` to execute a plan exactly and choose its adversarial review depth.
-- Use `/qstack-loop-trequartista [plan-path]` to execute a plan with documented adaptations and choose its adversarial review depth.
-- Use `/qstack-slalom <orchestrator> <workers> [task]` to run a small unplanned task as parallel subagents on cheaper named models while the expensive model only orchestrates.
-- Use `/qstack-t3-gegenpress [task]` inside a T3 Code thread to run a small unplanned task as a lineup of roles on models you choose, with a reviewer from another model family pressing every unit.
-- Use `/qstack-t3-see-it-out [PR...]` inside a T3 Code thread to simplify finished work, open its pull requests, review each to 5/5 with another model, and merge them.
-- Use `/qstack-choose-model [task]` to pick the model and reasoning effort for a piece of work from the models this machine can reach and their benchmark scores.
-- Use `/qstack-plan-adherence-review [plan-path]` to score the implementation against its plan, execution record, and code changes.
-- Use `/qstack-plan-close` after planned work ships.
-- Use `/qstack-review` to review a pull request, a branch, or the working tree against a correctness baseline plus the repository rules in `CODE_REVIEW_RULES.md`, and report findings with a computed score.
-- Use `/qstack-security-review` to review a change, a directory, or the repository for exploitable security defects, choosing which installed security skills to run, and report findings with a computed score.
-- Use `/qstack-pr` to get a finished branch ready for a human reviewer, write the handoff from evidence, and open the pull request only when asked.
-- Use `/qstack-babysit-pr` when asked to watch an existing pull request through review and CI.
-- Use `/qstack-serve-plans [address] [port]` to serve the current repository plan collection locally.
-- Use `/qstack-reflect [plan-dir ...]` to report how a project is actually being worked, from counts only.
+- Use `/qstack` to list every installed QStack skill and optional collection.
 - Use `/qstack-be-concise [lines]` to rewrite the previous answer briefly and simply as a bulleted list; omit the number for automatic length.
 - Use `/qstack-unslop` to remove AI writing patterns from the previous answer without losing useful detail.
 - Use `/qstack-ste [level]` to rewrite the previous answer in ASD-STE100 Simplified Technical English at a strictness from 1 to 100, default 80, keeping every fact and the same reader.
@@ -99,16 +79,7 @@ INSTRUCTIONS_BLOCK='<!-- qstack:instructions:start -->
 - Use `/qstack-recap [brief|full]` to recap the whole thread when you have lost its context: why it exists, what was found, what was done versus proposed, and what you need to decide.
 - Use `/qstack-ask-as-questions [role]` to ask the open questions from the previous answer through the question tool, rephrased for a named reader with an ELI10 version, lettered options, and a recommendation.
 - Use `/qstack-blast-radius` to find and prove the critical safety fact behind a change.
-- Use `/qstack-separate-before-serializing-shared-state` to remove shared mutable ownership before adding serialization.
-- Use `/qstack-encode-lessons-in-structure` to turn recurring corrections into enforceable guardrails.
-- Use `/qstack-make-operations-idempotent` to make retries and partial runs converge safely.
-- Use `/qstack-model-the-domain` to replace scattered assumptions with a fitting domain structure.
-- Use `/qstack-foundational-thinking` to settle data shape, ownership, concurrency, and shared setup before logic.
-- Use `/qstack-how [subject]` to explain runtime flow, ownership, files, and non-obvious behavior without editing code.
-- Use `/qstack-build-the-lever` to build the smallest rerunnable tool for non-trivial work.
-- Use `/qstack-libero` to interrogate finished work and remove what the goal did not require.
 - Use `/qstack-fix-root-causes` to reproduce and diagnose failures before fixing them.
-- Use `/qstack-delete-comment [path]` to audit code comments, move decisions into ADRs, file issues for excuses, delete the rest, and tighten the comment ratchet.
 - Use `/qstack-prove-it-works` to verify the real artifact and complete feature path.
 <!-- qstack:instructions:end -->'
 
@@ -194,7 +165,38 @@ done
 
 # Skills removed or renamed by QStack. A later install removes only copies and
 # links carrying QStack's ownership proof, so a user-owned replacement survives.
-RETIRED_SKILLS=(qstack-unyap)
+RETIRED_SKILLS=(
+  qstack-unyap
+  qstack-ask-plan-open-questions
+  qstack-babysit-pr
+  qstack-build-the-lever
+  qstack-choose-model
+  qstack-delete-comment
+  qstack-encode-lessons-in-structure
+  qstack-foundational-thinking
+  qstack-how
+  qstack-libero
+  qstack-loop-no-nonsense
+  qstack-loop-trequartista
+  qstack-make-operations-idempotent
+  qstack-model-the-domain
+  qstack-next
+  qstack-plan-adherence-review
+  qstack-plan-close
+  qstack-plan-prior-art
+  qstack-plan-to-html
+  qstack-pr
+  qstack-reflect
+  qstack-review
+  qstack-security-review
+  qstack-separate-before-serializing-shared-state
+  qstack-serve-plans
+  qstack-slalom
+  qstack-t3-gegenpress
+  qstack-t3-see-it-out
+  qstack-ui-prototype
+  qstack-update-plan-assets
+)
 
 if [ ${#skills[@]} -eq 0 ]; then
   echo "qstack: no skills found in $SKILLS_DIR" >&2

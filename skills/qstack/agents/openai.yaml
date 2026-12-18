@@ -1,6 +1,6 @@
 interface:
   display_name: "QStack"
-  short_description: "List installed QStack skills and recommend the next one"
-  default_prompt: "Use $qstack to list every installed QStack skill and recommend which to run next."
+  short_description: "List installed QStack skills and optional collections"
+  default_prompt: "Use $qstack to list every installed QStack skill and optional collection."
 policy:
   allow_implicit_invocation: false

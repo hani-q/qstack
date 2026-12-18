@@ -3,9 +3,8 @@ name: qstack
 description: >
   List every skill installed from QStack and from the optional collections
   QStack's installer offers as a table with a
-  one-line description each, then recommend the next skill to run from the
-  conversation so far and the plan folder on disk. Use when invoked as /qstack
-  or when asked which QStack commands exist.
+  one-line description each. Use when invoked as /qstack or when asked which
+  QStack commands exist.
 disable-model-invocation: true
 license: MIT
 metadata:
@@ -15,7 +14,7 @@ metadata:
 
 # /qstack
 
-Show what is installed, then what to run next. Nothing is stored here: every
+Show what is installed. Nothing is stored here: every
 run reads the skills on disk at that moment, so a skill added or a collection
 installed yesterday appears today.
 
@@ -59,7 +58,7 @@ Output exactly this, and nothing before it:
 
 | Skill | What it does |
 | --- | --- |
-| /qstack-plan-prior-art | ... |
+| /qstack-prove-it-works | ... |
 
 ## Installed with qstack
 
@@ -72,9 +71,3 @@ Output exactly this, and nothing before it:
 Write each skill as `/name`. Omit the second table when the script printed no
 rows outside qstack. No preamble, no install advice, no remarks about skills
 that are absent.
-
-## 3. Recommend the next skill
-
-Apply the `/qstack-next` skill. In a host without a skill tool, read its
-`SKILL.md` from the same skills directory and follow it. Append its output
-under a `## Next` heading. When it has nothing to recommend, omit the heading.
