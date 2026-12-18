@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+#
+# Regression test for the optional collection prompt in ./install.
+#
+# The prompt only appears with a terminal, so each answer is typed into a
+# pseudo-terminal. A stub npx records whether the collection installer ran,
+# which is the thing a refusal must prevent.
+
+set -euo pipefail
+
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+
+mkdir -p "$WORK/bin"
+cat > "$WORK/bin/npx" <<'STUB'
+#!/usr/bin/env bash
+touch "$NPX_MARKER"
+STUB
+chmod +x "$WORK/bin/npx"
+
+failures=0
+
+# Prints yes when the stub ran, no when it did not.
+installs_on() {
+  local answer="$1" home
+  home=$(mktemp -d "$WORK/home.XXXXXX")
+  mkdir -p "$home/.claude"
+  NPX_MARKER="$home/npx-ran" QSTACK_INSTALL_HOME="$home" PATH="$WORK/bin:$PATH" \
+    python3 - "$REPO/install" "$answer" <<'PY' >/dev/null
+import os, pty, sys
+installer, answer = sys.argv[1], sys.argv[2]
+pid, fd = pty.fork()
+if pid == 0:
+    os.execv(installer, [installer, "--copy", "--without-matt-pocock",
+                         "--without-human-review", "--without-security-audit",
+                         "--without-trail-of-bits"])
+sent, buf = False, b""
+while True:
+    try:
+        chunk = os.read(fd, 1024)
+    except OSError:
+        break
+    if not chunk:
+        break
+    buf += chunk
+    if not sent and b"[Y/n]" in buf:
+        os.write(fd, answer.encode() + b"\r")
+        sent = True
+os.waitpid(pid, 0)
+PY
+  if [ -e "$home/npx-ran" ]; then echo yes; else echo no; fi
+}
+
+check() {
+  local answer="$1" expected="$2" got
+  got=$(installs_on "$answer")
+  if [ "$got" != "$expected" ]; then
+    echo "FAIL: answer '$answer' installed=$got, expected $expected" >&2
+    failures=$((failures + 1))
+  fi
+}
+
+for answer in n N no No nO NO " no " "n "; do
+  check "$answer" no
+done
+for answer in "" y Y yes; do
+  check "$answer" yes
+done
+
+if [ "$failures" -ne 0 ]; then
+  echo "$failures prompt check(s) failed." >&2
+  exit 1
+fi
+
+echo "Optional collection prompts install on yes or Enter and never on a refusal."

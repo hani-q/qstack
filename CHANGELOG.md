@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.17.3.0] - 2026-12-18
+
+### Added
+
+* The installer offers Theo Browne's
+  [tstack](https://github.com/t3dotgg/tstack) as an optional collection,
+  pinned to a reviewed commit. It installs all ten of its pull request
+  workflow skills together, because they call one another. `--with-tstack`,
+  `--without-tstack`, and `--yes` work like the other collection flags, and
+  `/qstack` lists the skills under `tstack` once installed. tstack is skills
+  only and writes no instruction file.
+
+### Fixed
+
+* An optional collection prompt answered `No`, `nO`, or a refusal with
+  surrounding spaces now skips the collection. Before, only `n`, `N`, `no`,
+  and `NO` counted as a refusal, and anything else installed it.
+
 ## [2.17.2.0] - 2026-12-04
 
 ### Changed

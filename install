@@ -16,6 +16,8 @@
 #   ./install --without-security-audit  skip that optional installation
 #   ./install --with-trail-of-bits      install the Trail of Bits security skills too
 #   ./install --without-trail-of-bits   skip that optional installation
+#   ./install --with-tstack     install Theo Browne's tstack skills too
+#   ./install --without-tstack  skip that optional installation
 #   ./install --yes, -y    accept every optional collection without prompting
 #   ./install --version    print the release version and exact Git revision
 #
@@ -116,6 +118,7 @@ MATT_POCOCK_SKILLS=ask
 HUMAN_REVIEW_SKILL=ask
 SECURITY_AUDIT_SKILL=ask
 TRAIL_OF_BITS_SKILLS=ask
+TSTACK_SKILLS=ask
 
 for arg in "$@"; do
   case "$arg" in
@@ -130,8 +133,11 @@ for arg in "$@"; do
     --without-security-audit) SECURITY_AUDIT_SKILL=no ;;
     --with-trail-of-bits)    TRAIL_OF_BITS_SKILLS=yes ;;
     --without-trail-of-bits) TRAIL_OF_BITS_SKILLS=no ;;
+    --with-tstack)           TSTACK_SKILLS=yes ;;
+    --without-tstack)        TSTACK_SKILLS=no ;;
     -y|--yes)                MATT_POCOCK_SKILLS=yes; HUMAN_REVIEW_SKILL=yes
-                             SECURITY_AUDIT_SKILL=yes; TRAIL_OF_BITS_SKILLS=yes ;;
+                             SECURITY_AUDIT_SKILL=yes; TRAIL_OF_BITS_SKILLS=yes
+                             TSTACK_SKILLS=yes ;;
     --version)               echo "qstack $QSTACK_BUILD"; exit 0 ;;
     -h|--help)               sed -n '3,/^# Link installs/{/^# Link installs/!p}' "${BASH_SOURCE[0]}" | sed '$d; s/^# \{0,1\}//'; exit 0 ;;
     *)                       echo "qstack: unknown option '$arg'" >&2; exit 2 ;;
@@ -649,8 +655,9 @@ install_optional_collection() {
 
     printf '\nInstall %s? [Y/n] ' "$label"
     IFS= read -r answer || answer=n
+    answer=$(printf '%s' "$answer" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')
     case "$answer" in
-      n|N|no|NO)
+      n|no)
         echo "Skipping $label."
         return 0
         ;;
@@ -754,6 +761,20 @@ TRAIL_OF_BITS_SKILLS_LIST=(
   supply-chain-risk-auditor
   sarif-parsing
 )
+TSTACK_COMMIT=b4260d887cf22bd26617cdf86847138577d46414
+# Every skill in that repository. Some call others, so they install as a set.
+TSTACK_SKILLS_LIST=(
+  full-send
+  full-stop
+  council
+  sol-loop
+  file-pr
+  takeover
+  babysit-pr
+  modernize
+  catch-up
+  leaving-pr-comments
+)
 
 # One collection failing must not cancel the ones after it, but the installer
 # still exits non-zero so a scripted run can see that something was missed.
@@ -778,6 +799,9 @@ install_optional_collections() {
 
   install_optional_collection "$TRAIL_OF_BITS_SKILLS" "Trail of Bits security skills (${#TRAIL_OF_BITS_SKILLS_LIST[@]} of the set, CC BY-SA 4.0)" \
     install_pinned_skills trailofbits/skills "$TRAIL_OF_BITS_COMMIT" "${TRAIL_OF_BITS_SKILLS_LIST[@]}" || failed=1
+
+  install_optional_collection "$TSTACK_SKILLS" "tstack (Theo Browne's PR workflow skills, MIT)" \
+    install_pinned_skills t3dotgg/tstack "$TSTACK_COMMIT" "${TSTACK_SKILLS_LIST[@]}" || failed=1
 
   return "$failed"
 }

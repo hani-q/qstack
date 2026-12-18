@@ -275,6 +275,8 @@ reviewing its own work.
 | `--without-security-audit` | Skip that prompt. |
 | `--with-trail-of-bits` | Install three self-contained [Trail of Bits skills](https://github.com/trailofbits/skills) without asking. |
 | `--without-trail-of-bits` | Skip that prompt. |
+| `--with-tstack` | Install [tstack](https://github.com/t3dotgg/tstack) without asking. |
+| `--without-tstack` | Skip that prompt. |
 | `--yes`, `-y` | Accept every optional collection without prompting. A later `--without-...` still wins, so `--yes --without-human-review` takes only the rest. |
 | `--uninstall` | Remove the linked skills and both qstack-managed instruction sections. |
 | `--version` | Print the release version and exact Git revision. |
@@ -299,6 +301,7 @@ Enter takes the recommended set. All of them need `npx`.
 | [human-review](https://github.com/petergyang/human-review) | Opens an HTML file, a Markdown file, or a localhost page in the browser so you can edit the text and comment on specific parts, then sends the batch back to the agent. It closes the loop `/qstack-plan-to-html` opens: a rendered plan becomes something you redline directly instead of describing in chat. Needs Node 20+. |
 | [Cloudflare security-audit](https://github.com/cloudflare/security-audit-skill) | A multi-phase audit of a whole codebase or subsystem: reconnaissance, parallel hunters by attack class, independent verifiers that try to disprove each candidate, and a coverage ledger recording what was never examined. `/qstack-security-review` offers it when the scope is a directory or the repository. Pinned to a reviewed commit. MIT. |
 | [Trail of Bits skills](https://github.com/trailofbits/skills) | Three of that repository's security skills: `entry-point-analyzer`, `supply-chain-risk-auditor`, and `sarif-parsing`. They are the ones that review application code and run from their own directory alone; the others there are Claude Code plugins whose skill text dispatches to agents and workflows the skills CLI does not install. `/qstack-security-review` offers each one by name. Pinned to a reviewed commit. CC BY-SA 4.0, which is why they are installed rather than adapted. |
+| [tstack](https://github.com/t3dotgg/tstack) | Theo Browne's ten pull request workflow skills: `full-send`, `full-stop`, `council`, `sol-loop`, `file-pr`, `takeover`, `babysit-pr`, `modernize`, `catch-up`, and `leaving-pr-comments`. They call one another, so all ten are installed together. Some use T3 Code's `delegate_task` when it is available. Skills only: it writes no `AGENTS.md` or `CLAUDE.md`. Its `babysit-pr` sits beside `/qstack-babysit-pr` without a name clash. Pinned to a reviewed commit. MIT. |
 
 Each is installed by running its own upstream installer, so all of them stay
 owned upstream. QStack does not update or uninstall them.
