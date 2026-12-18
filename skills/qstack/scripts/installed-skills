@@ -23,6 +23,7 @@ COLLECTIONS = {
     "mattpocock/skills": "Matt Pocock",
     "cloudflare/security-audit-skill": "Cloudflare",
     "trailofbits/skills": "Trail of Bits",
+    "t3dotgg/tstack": "tstack",
 }
 
 ORDER = {"qstack": 0, "human-review": 1}
