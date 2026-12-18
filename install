@@ -655,8 +655,9 @@ install_optional_collection() {
 
     printf '\nInstall %s? [Y/n] ' "$label"
     IFS= read -r answer || answer=n
+    answer=$(printf '%s' "$answer" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')
     case "$answer" in
-      n|N|no|NO)
+      n|no)
         echo "Skipping $label."
         return 0
         ;;

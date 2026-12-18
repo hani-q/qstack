@@ -12,6 +12,12 @@
   `/qstack` lists the skills under `tstack` once installed. tstack is skills
   only and writes no instruction file.
 
+### Fixed
+
+* An optional collection prompt answered `No`, `nO`, or a refusal with
+  surrounding spaces now skips the collection. Before, only `n`, `N`, `no`,
+  and `NO` counted as a refusal, and anything else installed it.
+
 ## [2.17.2.0] - 2026-12-04
 
 ### Changed
