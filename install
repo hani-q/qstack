@@ -730,6 +730,7 @@ skills_cli_args() {
   [ -d "$QSTACK_INSTALL_HOME/.claude" ] && SKILLS_CLI_ARGS+=(--agent claude-code)
   [ -d "$QSTACK_INSTALL_HOME/.codex" ] && SKILLS_CLI_ARGS+=(--agent codex)
   [ -d "$QSTACK_INSTALL_HOME/.agents" ] && SKILLS_CLI_ARGS+=(--agent universal)
+  [ -d "$QSTACK_INSTALL_HOME/.gemini/config" ] && SKILLS_CLI_ARGS+=(--agent antigravity)
   return 0
 }
 
