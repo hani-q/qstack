@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 #
-# Regression test for the optional collection prompt in ./install.
+# Regression test for the optional collections in ./install.
 #
 # The prompt only appears with a terminal, so each answer is typed into a
 # pseudo-terminal. A stub npx records whether the collection installer ran,
-# which is the thing a refusal must prevent.
+# which is the thing a refusal must prevent. The stub also keeps its
+# arguments, so a scripted run can be checked for the harnesses it names.
 
 set -euo pipefail
 
@@ -15,7 +16,7 @@ trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK/bin"
 cat > "$WORK/bin/npx" <<'STUB'
 #!/usr/bin/env bash
-touch "$NPX_MARKER"
+printf '%s\n' "$*" >> "$NPX_MARKER"
 STUB
 chmod +x "$WORK/bin/npx"
 
@@ -68,9 +69,38 @@ for answer in "" y Y yes; do
   check "$answer" yes
 done
 
+# Without a terminal the skills CLI is told which harnesses to write to. Each
+# harness directory that exists must be named, and no other.
+scripted_args() {
+  local home dir
+  home=$(mktemp -d "$WORK/home.XXXXXX")
+  for dir in "$@"; do
+    mkdir -p "$home/$dir"
+  done
+  NPX_MARKER="$home/npx-ran" QSTACK_INSTALL_HOME="$home" PATH="$WORK/bin:$PATH" \
+    "$REPO/install" --copy --with-tstack </dev/null >/dev/null 2>&1 || true
+  cat "$home/npx-ran" 2>/dev/null || true
+}
+
+check_agents() {
+  local expected="$1" got
+  shift
+  got=$(scripted_args "$@" | grep -o -- '--agent [a-z-]*' | sort | tr '\n' ' ')
+  if [ "$got" != "$expected" ]; then
+    echo "FAIL: harnesses '$*' passed '$got', expected '$expected'" >&2
+    failures=$((failures + 1))
+  fi
+}
+
+check_agents "--agent claude-code " .claude
+check_agents "--agent antigravity --agent claude-code " .claude .gemini/config
+check_agents "--agent claude-code " .claude .gemini
+check_agents "--agent antigravity --agent claude-code --agent codex --agent universal " \
+  .claude .codex .agents .gemini/config
+
 if [ "$failures" -ne 0 ]; then
-  echo "$failures prompt check(s) failed." >&2
+  echo "$failures optional collection check(s) failed." >&2
   exit 1
 fi
 
-echo "Optional collection prompts install on yes or Enter and never on a refusal."
+echo "Optional collections install on yes or Enter, never on a refusal, and into every harness found."

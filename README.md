@@ -91,10 +91,10 @@ are absent:
 | generic `agents` (Cline, Warp, Zed, ...) | `~/.agents/skills/` | N/A |
 | Antigravity | `~/.gemini/config/skills/` | N/A |
 
-The first three paths match the ones the skills.sh CLI uses, so the two
-installers agree. For Antigravity, skills.sh writes `~/.gemini/antigravity/skills`,
-which current Antigravity builds no longer read; `./install` uses
-`~/.gemini/config/skills`, the global discovery folder Antigravity documents.
+These paths match the ones the skills.sh CLI uses, so the two installers
+agree, and a scripted install passes each harness it found to that CLI. The
+optional collections therefore land in Antigravity too. `~/.gemini/config/skills`
+is the global discovery folder Antigravity documents.
 The installer detects Antigravity by `~/.gemini/config`, not `~/.gemini`, so a
 machine with only Gemini CLI gets nothing. Antigravity documents `name` and
 `description` as the `SKILL.md` frontmatter it reads. Whether it honours

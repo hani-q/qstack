@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.0.1.0] - 2026-12-19
+
+### Fixed
+
+* A scripted install now puts the optional collections into Antigravity as
+  well. When `~/.gemini/config` exists, the installer names Antigravity to the
+  skills CLI alongside Claude Code, Codex, and `~/.agents`, so Matt Pocock's
+  skills, Cloudflare's `security-audit`, the Trail of Bits skills, and tstack
+  are linked into `~/.gemini/config/skills`. Before, only QStack's own skills
+  reached Antigravity. Re-run `./install` with the collections you use to add
+  them there.
+
 ## [3.0.0.0] - 2026-12-18
 
 QStack drops from 39 skills to 10. An audit against current frontier models,
